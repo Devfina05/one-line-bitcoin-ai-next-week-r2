@@ -44,6 +44,13 @@ def validate(text: str) -> None:
 
 def main() -> int:
     validate(SENTENCE)
+    if "--verify" in sys.argv[1:]:
+        # Revision pass: verify-only mode. Prints the sentence and its
+        # length to stdout without writing entry.txt, so the entry can be
+        # checked without touching the output directory.
+        print(SENTENCE)
+        print(f"chars: {len(SENTENCE)}")
+        return 0
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
